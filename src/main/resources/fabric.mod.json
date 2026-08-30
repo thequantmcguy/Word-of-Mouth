@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "word_of_mouth",
+	"version": "${version}",
+	"name": "Word of Mouth",
+	"description": "When someone cures a zombie villager, everyone on the server gets the discount. Server-side; vanilla clients do not need the mod.",
+	"authors": [
+		"thequantmcguy"
+	],
+	"contact": {
+		"sources": "https://github.com/thequantmcguy/Word-of-Mouth"
+	},
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.squid.wordofmouth.WordOfMouthMod"
+		]
+	},
+	"mixins": [
+		"wordofmouth.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

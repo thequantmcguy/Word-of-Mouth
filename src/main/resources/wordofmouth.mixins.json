@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.squid.wordofmouth.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"VillagerInvoker",
+		"VillagerMixin",
+		"ZombieVillagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
