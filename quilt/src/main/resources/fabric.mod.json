@@ -7,25 +7,19 @@
 	"authors": [
 		"thequantmcguy"
 	],
-	"credits": [
-		"Inspired by Share the Spare by jlscsr — https://modrinth.com/mod/share-the-spare-by-jlscsr"
-	],
-	"contact": {
-		"sources": "https://github.com/thequantmcguy/Word-of-Mouth"
-	},
 	"license": "CC0-1.0",
+	"icon": "icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.squid.wordofmouth.WordOfMouthMod"
+			"com.squid.wordofmouth.quilt.WordOfMouthQuilt"
 		]
 	},
 	"mixins": [
 		"wordofmouth.mixins.json"
 	],
 	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
+		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

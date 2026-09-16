@@ -1,0 +1,9 @@
+name: WordOfMouth
+version: ${version}
+main: com.squid.wordofmouth.paper.WordOfMouthPlugin
+api-version: "26.3"
+description: When someone cures a zombie villager, everyone on the server gets the discount.
+author: thequantmcguy
+website: https://github.com/thequantmcguy/Word-of-Mouth
+load: POSTWORLD
+folia-supported: false

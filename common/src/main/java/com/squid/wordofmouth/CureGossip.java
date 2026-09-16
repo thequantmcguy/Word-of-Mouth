@@ -53,7 +53,7 @@ public final class CureGossip {
 				}
 			}
 		} catch (IOException e) {
-			WordOfMouthMod.LOGGER.warn("Word of Mouth could not read playerdata: {}", e.toString());
+			WordOfMouth.LOGGER.warn("Word of Mouth could not read playerdata: {}", e.toString());
 		}
 	}
 

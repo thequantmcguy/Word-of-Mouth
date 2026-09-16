@@ -4,9 +4,26 @@ pluginManagement {
 			name = 'Fabric'
 			url = 'https://maven.fabricmc.net/'
 		}
+		maven {
+			name = 'Quilt'
+			url = 'https://maven.quiltmc.org/repository/release/'
+		}
+		maven {
+			name = 'NeoForge'
+			url = 'https://maven.neoforged.net/releases'
+		}
+		maven {
+			name = 'Paper'
+			url = 'https://repo.papermc.io/repository/maven-public/'
+		}
 		mavenCentral()
 		gradlePluginPortal()
 	}
 }
 
 rootProject.name = 'word-of-mouth'
+
+include 'fabric'
+include 'quilt'
+include 'neoforge'
+include 'paper'

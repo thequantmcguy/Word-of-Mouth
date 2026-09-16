@@ -1,0 +1,49 @@
+{
+	"schema_version": 1,
+	"quilt_loader": {
+		"group": "${maven_group}",
+		"id": "word_of_mouth",
+		"version": "${version}",
+		"metadata": {
+			"name": "Word of Mouth",
+			"description": "When someone cures a zombie villager, everyone on the server gets the discount. Server-side; vanilla clients do not need the mod.",
+			"contributors": {
+				"thequantmcguy": "Owner"
+			},
+			"contact": {
+				"sources": "https://github.com/thequantmcguy/Word-of-Mouth"
+			},
+			"license": "CC0-1.0",
+			"icon": "icon.png"
+		},
+		"entrypoints": {
+			"main": [
+				"com.squid.wordofmouth.quilt.WordOfMouthQuilt"
+			]
+		},
+		"depends": [
+			{
+				"id": "quilt_loader",
+				"versions": ">=0.29.0"
+			},
+			{
+				"id": "minecraft",
+				"versions": "~26.3"
+			},
+			{
+				"id": "java",
+				"versions": ">=25"
+			},
+			{
+				"id": "fabric-api",
+				"versions": "*"
+			}
+		]
+	},
+	"mixin": [
+		"wordofmouth.mixins.json"
+	],
+	"minecraft": {
+		"environment": "*"
+	}
+}

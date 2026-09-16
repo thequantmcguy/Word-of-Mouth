@@ -1,62 +1,56 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
-	id 'maven-publish'
+	id 'java'
 }
 
 version = project.mod_version
 group = project.maven_group
 
-base {
-	archivesName = project.archives_base_name
-}
+def buildsDir = layout.projectDirectory.dir('builds')
 
-repositories {
-}
+subprojects {
+	version = rootProject.mod_version
+	group = rootProject.maven_group
 
-dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-}
+	pluginManager.withPlugin('java') {
+		java {
+			toolchain {
+				languageVersion = JavaLanguageVersion.of(25)
+			}
+		}
 
-processResources {
-	def version = project.version
-	inputs.property "version", version
-
-	filesMatching("fabric.mod.json") {
-		expand "version": version
-	}
-}
-
-tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
-	it.options.encoding = 'UTF-8'
-}
-
-java {
-	withSourcesJar()
-	sourceCompatibility = JavaVersion.VERSION_25
-	targetCompatibility = JavaVersion.VERSION_25
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
-	}
-}
-
-jar {
-	def archiveName = project.archives_base_name
-	inputs.property "archiveName", archiveName
-
-	from("LICENSE") {
-		rename { "${it}_${archiveName}" }
-	}
-}
-
-publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			from components.java
+		tasks.withType(JavaCompile).configureEach {
+			it.options.release = 25
+			it.options.encoding = 'UTF-8'
 		}
 	}
-	repositories {
+}
+
+tasks.register('collectJars') {
+	group = 'build'
+	description = 'Copies loader jars into the builds/ folder.'
+	dependsOn ':fabric:assemble', ':quilt:assemble', ':neoforge:assemble', ':paper:assemble'
+
+	doLast {
+		copy {
+			from subprojects.collect { it.layout.buildDirectory.dir('libs') }
+			into buildsDir
+			include '*.jar'
+			exclude '*-sources.jar'
+			exclude '*-dev.jar'
+			exclude '*-dev-slim.jar'
+			duplicatesStrategy = DuplicatesStrategy.INCLUDE
+		}
+	}
+}
+
+tasks.named('build') {
+	dependsOn tasks.named('collectJars')
+}
+
+tasks.named('clean') {
+	doLast {
+		delete fileTree(buildsDir) {
+			include '*.jar'
+		}
 	}
 }

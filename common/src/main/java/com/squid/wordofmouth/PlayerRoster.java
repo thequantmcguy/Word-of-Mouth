@@ -16,7 +16,7 @@ public final class PlayerRoster extends SavedData {
 	).apply(instance, PlayerRoster::fromCodec));
 
 	public static final SavedDataType<PlayerRoster> TYPE = new SavedDataType<>(
-			WordOfMouthMod.id("players"),
+			WordOfMouth.id("players"),
 			PlayerRoster::new,
 			CODEC,
 			null

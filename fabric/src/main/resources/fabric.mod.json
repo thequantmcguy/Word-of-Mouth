@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "word_of_mouth",
+	"version": "${version}",
+	"name": "Word of Mouth",
+	"description": "When someone cures a zombie villager, everyone on the server gets the discount. Server-side; vanilla clients do not need the mod.",
+	"authors": [
+		"thequantmcguy"
+	],
+	"credits": [
+		"Inspired by Share the Spare by jlscsr - https://modrinth.com/mod/share-the-spare-by-jlscsr"
+	],
+	"contact": {
+		"sources": "https://github.com/thequantmcguy/Word-of-Mouth"
+	},
+	"license": "CC0-1.0",
+	"icon": "icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.squid.wordofmouth.fabric.WordOfMouthFabric"
+		]
+	},
+	"mixins": [
+		"wordofmouth.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
